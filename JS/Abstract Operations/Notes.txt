@@ -1,0 +1,21 @@
+Abstract Operations:-
+------------------------
+These are set of algorithms that are present in docs JS use internally, we as developers cant use it directly, it is mentioned just to aid the specification(to understand how JS handle thats why mentioned in docs).
+
+Coercion(Type Casting/Implicit Type Conversion):-
+----------------------------------------
+Whenever we do an operation, based on the input we can actually convert the input for operation.
+
+1) Implicit type casting:- Language based on certain rules automatically converts the type. It is also known as Coercion.
+
+2) Explicit type casting:- This conversion manually done by us.
+
+
+ToNumber() Abstract Operation we cant use it but internally JS does on '-' operator.
+
+ToPrimitive(input, [preferredType]):- Whatever input you give it will try to convert into non-object type. 
+let preferredType be hint = 'string' | 'number' | 'default'. If default then assign hint to be 'number'.
+
+If hint is 'string' -> [toString(), valueOf()]. Does toString() results primitive return it else call valueOf() if results primitive return it else both failed throw typeErrorException.
+
+If hint is 'number' -> [valueOf(), toString()]. Same goes above.
